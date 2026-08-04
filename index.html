@@ -801,13 +801,13 @@
       animation-delay: var(--wave-delay, 0s);
     }
 
-    .case-card:nth-child(7n+1) { --tilt: -1.5deg; --drop: 12px; --wave: 16px; --sway: 1.2deg; --drift: 5px; --wave-delay: -.8s; }
-    .case-card:nth-child(7n+2) { --tilt: 1deg; --drop: -5px; --wave: 13px; --sway: -1deg; --drift: -4px; --wave-delay: -2.1s; }
-    .case-card:nth-child(7n+3) { --tilt: -.6deg; --drop: 17px; --wave: 18px; --sway: 1.1deg; --drift: 4px; --wave-delay: -3.4s; }
-    .case-card:nth-child(7n+4) { --tilt: 1.4deg; --drop: 4px; --wave: 14px; --sway: -1.2deg; --drift: -5px; --wave-delay: -1.3s; }
-    .case-card:nth-child(7n+5) { --tilt: -1deg; --drop: 14px; --wave: 19px; --sway: 1deg; --drift: 5px; --wave-delay: -2.7s; }
-    .case-card:nth-child(7n+6) { --tilt: .8deg; --drop: -2px; --wave: 12px; --sway: -.8deg; --drift: -3px; --wave-delay: -4s; }
-    .case-card:nth-child(7n+7) { --tilt: -1.2deg; --drop: 9px; --wave: 16px; --sway: .9deg; --drift: 4px; --wave-delay: -1.8s; }
+    .case-card:nth-child(7n+1) { --tilt: -1.5deg; --drop: 12px; --wave: 16px; --sway: 1.2deg; --drift: 10px; --wave-delay: -.8s; }
+    .case-card:nth-child(7n+2) { --tilt: 1deg; --drop: -5px; --wave: 13px; --sway: -1deg; --drift: -9px; --wave-delay: -2.1s; }
+    .case-card:nth-child(7n+3) { --tilt: -.6deg; --drop: 17px; --wave: 18px; --sway: 1.1deg; --drift: 9px; --wave-delay: -3.4s; }
+    .case-card:nth-child(7n+4) { --tilt: 1.4deg; --drop: 4px; --wave: 14px; --sway: -1.2deg; --drift: -11px; --wave-delay: -1.3s; }
+    .case-card:nth-child(7n+5) { --tilt: -1deg; --drop: 14px; --wave: 19px; --sway: 1deg; --drift: 11px; --wave-delay: -2.7s; }
+    .case-card:nth-child(7n+6) { --tilt: .8deg; --drop: -2px; --wave: 12px; --sway: -.8deg; --drift: -8px; --wave-delay: -4s; }
+    .case-card:nth-child(7n+7) { --tilt: -1.2deg; --drop: 9px; --wave: 16px; --sway: .9deg; --drift: 9px; --wave-delay: -1.8s; }
 
     @keyframes caseWave {
       0% {
@@ -815,7 +815,7 @@
       }
 
       25% {
-        transform: translateX(calc(var(--drift, 4px) * .45)) translateY(calc(var(--drop, 0px) - var(--wave, 8px))) rotate(calc(var(--tilt, 0deg) + var(--sway, .8deg))) scale(1.012);
+        transform: translateX(calc(var(--drift, 4px) * -.58)) translateY(calc(var(--drop, 0px) - var(--wave, 8px))) rotate(calc(var(--tilt, 0deg) + var(--sway, .8deg))) scale(1.012);
       }
 
       50% {
@@ -823,7 +823,7 @@
       }
 
       75% {
-        transform: translateX(calc(var(--drift, 4px) * .35)) translateY(calc(var(--drop, 0px) + (var(--wave, 8px) * .22))) rotate(calc(var(--tilt, 0deg) - var(--sway, .8deg))) scale(1.01);
+        transform: translateX(calc(var(--drift, 4px) * -.72)) translateY(calc(var(--drop, 0px) + (var(--wave, 8px) * .22))) rotate(calc(var(--tilt, 0deg) - var(--sway, .8deg))) scale(1.01);
       }
 
       100% {
@@ -1670,20 +1670,52 @@
         }
 
         .project-detail-visual {
+          --detail-rx: 0deg;
+          --detail-ry: 0deg;
+          --detail-x: 50%;
+          --detail-y: 50%;
           position: relative;
           overflow: hidden;
           aspect-ratio: 16 / 9;
           border: 1px solid rgba(246, 240, 227, .14);
           background: #050706;
           box-shadow: 0 28px 76px rgba(0, 0, 0, .34);
+          transform: perspective(980px) rotateX(var(--detail-rx)) rotateY(var(--detail-ry));
+          transform-style: preserve-3d;
+          transition: transform .18s ease-out, border-color .24s ease, box-shadow .24s ease;
+          will-change: transform;
+        }
+
+        .project-detail-visual::before {
+          position: absolute;
+          z-index: 2;
+          inset: 0;
+          background: radial-gradient(circle 220px at var(--detail-x) var(--detail-y), color-mix(in srgb, var(--project-accent) 24%, transparent), transparent 72%);
+          content: "";
+          opacity: 0;
+          pointer-events: none;
+          mix-blend-mode: screen;
+          transition: opacity .22s ease;
         }
 
         .project-detail-visual::after {
           position: absolute;
+          z-index: 1;
           inset: 0;
           background: linear-gradient(180deg, transparent 44%, rgba(3, 5, 4, .72));
           content: "";
           pointer-events: none;
+        }
+
+        .project-detail-visual:hover,
+        .project-detail-visual:focus-within {
+          border-color: color-mix(in srgb, var(--project-accent) 58%, transparent);
+          box-shadow: 0 34px 92px rgba(0, 0, 0, .46), 0 0 34px color-mix(in srgb, var(--project-accent) 11%, transparent);
+        }
+
+        .project-detail-visual:hover::before,
+        .project-detail-visual:focus-within::before {
+          opacity: 1;
         }
 
         .project-detail-visual img {
@@ -1691,11 +1723,19 @@
           width: 100%;
           height: 100%;
           object-fit: cover;
+          transform: scale(1.015) translateZ(12px);
+          transition: transform .42s cubic-bezier(.2, .8, .2, 1), filter .3s ease;
+        }
+
+        .project-detail-visual:hover img,
+        .project-detail-visual:focus-within img {
+          filter: saturate(1.08) brightness(1.04);
+          transform: scale(1.055) translateZ(18px);
         }
 
         .project-detail-play {
           position: absolute;
-          z-index: 2;
+          z-index: 3;
           right: 18px;
           bottom: 18px;
           display: inline-flex;
@@ -1717,6 +1757,152 @@
           color: var(--project-accent);
           content: "▶";
           font-size: 10px;
+        }
+
+        .machine-stage {
+          aspect-ratio: 1.28 / 1;
+          overflow: visible;
+          border: 0;
+          background: transparent;
+          box-shadow: none;
+          isolation: isolate;
+        }
+
+        .machine-stage:hover,
+        .machine-stage:focus-within {
+          border-color: transparent;
+          box-shadow: none;
+        }
+
+        .machine-stage::after {
+          z-index: 0;
+          inset: 1%;
+          opacity: .76;
+          background:
+            linear-gradient(90deg, transparent 61.8%, color-mix(in srgb, var(--project-accent) 24%, transparent) 62%, transparent 62.2%),
+            linear-gradient(0deg, transparent 48.8%, color-mix(in srgb, var(--project-accent) 18%, transparent) 49%, transparent 49.2%),
+            radial-gradient(ellipse 45% 64% at 62% 49%, transparent 69%, color-mix(in srgb, var(--project-accent) 30%, transparent) 69.6%, transparent 70.2%),
+            radial-gradient(ellipse 59% 82% at 62% 49%, transparent 70%, color-mix(in srgb, var(--project-accent) 13%, transparent) 70.5%, transparent 71%);
+          transform: rotate(-3deg);
+        }
+
+        .machine-stage::before {
+          z-index: 2;
+          opacity: 1;
+          background:
+            linear-gradient(90deg, rgba(17, 23, 19, .99) 0%, rgba(17, 23, 19, .78) 15%, transparent 37%, transparent 84%, rgba(17, 23, 19, .82) 100%),
+            linear-gradient(180deg, rgba(17, 23, 19, .96) 0%, transparent 20%, transparent 79%, rgba(17, 23, 19, .96) 100%),
+            radial-gradient(circle 190px at var(--detail-x) var(--detail-y), color-mix(in srgb, var(--project-accent) 18%, transparent), transparent 72%);
+          mix-blend-mode: normal;
+        }
+
+        .machine-stage:hover::before,
+        .machine-stage:focus-within::before {
+          opacity: 1;
+        }
+
+        .machine-stage img {
+          position: absolute;
+          z-index: 1;
+          inset: 0;
+          object-position: 76% center;
+          filter: saturate(.92) brightness(.92) contrast(1.08);
+          transform: translateX(-4%) scale(1.04) translateZ(12px);
+          opacity: .96;
+          mix-blend-mode: screen;
+          -webkit-mask-image: radial-gradient(ellipse 48% 72% at 68% 50%, #000 42%, rgba(0, 0, 0, .9) 54%, transparent 74%);
+          mask-image: radial-gradient(ellipse 48% 72% at 68% 50%, #000 42%, rgba(0, 0, 0, .9) 54%, transparent 74%);
+        }
+
+        .machine-stage:hover img,
+        .machine-stage:focus-within img {
+          filter: saturate(1.06) brightness(1.02) contrast(1.08);
+          transform: translateX(-4%) scale(1.08) translateZ(20px);
+        }
+
+        .machine-stage-kicker,
+        .machine-stage-stats,
+        .machine-stage-node {
+          position: absolute;
+          z-index: 3;
+          pointer-events: none;
+        }
+
+        .machine-stage-kicker {
+          top: 9%;
+          left: 3%;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: color-mix(in srgb, var(--project-accent) 74%, #fff);
+          font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: 9px;
+          letter-spacing: .15em;
+        }
+
+        .machine-stage-kicker::before {
+          width: 19px;
+          height: 1px;
+          background: currentColor;
+          box-shadow: 0 0 10px currentColor;
+          content: "";
+        }
+
+        .machine-stage-stats {
+          bottom: 8%;
+          left: 3%;
+          display: flex;
+          gap: 7px;
+        }
+
+        .machine-stage-stats span {
+          display: grid;
+          min-width: 74px;
+          gap: 2px;
+          padding: 8px 9px;
+          border-top: 1px solid color-mix(in srgb, var(--project-accent) 52%, transparent);
+          background: linear-gradient(180deg, color-mix(in srgb, var(--project-accent) 8%, transparent), transparent);
+          color: rgba(246, 240, 227, .52);
+          font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: 7px;
+          letter-spacing: .12em;
+        }
+
+        .machine-stage-stats b {
+          color: var(--paper);
+          font-size: 16px;
+          font-weight: 500;
+          letter-spacing: 0;
+        }
+
+        .machine-stage-node {
+          top: 35%;
+          right: 17%;
+          width: 54px;
+          height: 54px;
+          border: 1px solid color-mix(in srgb, var(--project-accent) 58%, transparent);
+          border-radius: 50%;
+          box-shadow: 0 0 24px color-mix(in srgb, var(--project-accent) 12%, transparent), inset 0 0 16px rgba(5, 7, 6, .42);
+        }
+
+        .machine-stage-node::before,
+        .machine-stage-node::after {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          background: color-mix(in srgb, var(--project-accent) 54%, transparent);
+          content: "";
+          transform: translate(-50%, -50%);
+        }
+
+        .machine-stage-node::before {
+          width: 72px;
+          height: 1px;
+        }
+
+        .machine-stage-node::after {
+          width: 1px;
+          height: 72px;
         }
 
         .creative-grid {
@@ -2228,6 +2414,54 @@
         right: 12px;
         bottom: 12px;
       }
+
+      .machine-stage {
+        aspect-ratio: 4 / 3;
+      }
+
+      .machine-stage-kicker {
+        top: 7%;
+        left: 2%;
+        font-size: 8px;
+      }
+
+      .machine-stage-stats {
+        bottom: 7%;
+        left: 2%;
+      }
+
+      .machine-stage-stats span {
+        min-width: 64px;
+        padding: 6px 7px;
+      }
+
+      .machine-stage-stats span:nth-child(3) {
+        display: none;
+      }
+
+      .machine-stage-node {
+        width: 42px;
+        height: 42px;
+      }
+
+      .machine-stage-node::before {
+        width: 56px;
+      }
+
+      .machine-stage-node::after {
+        height: 56px;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .project-detail-visual {
+        transform: none;
+        will-change: auto;
+      }
+
+      .project-detail-visual::before {
+        display: none;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2530,8 +2764,15 @@
                   <a href="https://jwf19.xiaowustudio.cn/" target="_blank" rel="noreferrer">打开体验 Demo</a>
                 </div>
               </div>
-              <figure class="project-detail-visual">
+              <figure class="project-detail-visual machine-stage">
                 <img src="assets/generated/portfolio/jwf0019a-spotlight-cover-web.jpg" alt="JWF0019A 设备超级知识库视频封面" loading="lazy" decoding="async">
+                <span class="machine-stage-kicker" aria-hidden="true">JWF0019A / DIGITAL TWIN</span>
+                <span class="machine-stage-node" aria-hidden="true"></span>
+                <span class="machine-stage-stats" aria-hidden="true">
+                  <span><b>6432</b>MODEL FACES</span>
+                  <span><b>14</b>KNOWLEDGE</span>
+                  <span><b>08</b>FAULT ENTRY</span>
+                </span>
                 <button class="project-detail-play" type="button" data-feature-play data-title="JWF0019A 设备超级知识库" data-note="设备一拆，原理就懂。" data-poster="assets/generated/portfolio/jwf0019a-spotlight-cover-web.jpg" data-video="https://wiujianzhong.github.io/xiaowu-studio/assets/videos/project-spotlights/jwf0019a-spotlight-promo.mp4" data-link="https://jwf19.xiaowustudio.cn/">26 秒讲解</button>
               </figure>
             </article>
@@ -2914,6 +3155,33 @@
       });
     }
 
+        function setupProjectDetailEffects() {
+          const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+          if (!finePointer.matches || reducedMotion.matches) return;
+
+          document.querySelectorAll(".project-detail-visual").forEach((visual) => {
+            visual.addEventListener("pointermove", (event) => {
+              const rect = visual.getBoundingClientRect();
+              const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
+              const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
+              const xRatio = x / rect.width - .5;
+              const yRatio = y / rect.height - .5;
+              visual.style.setProperty("--detail-x", `${x}px`);
+              visual.style.setProperty("--detail-y", `${y}px`);
+              visual.style.setProperty("--detail-rx", `${yRatio * -5}deg`);
+              visual.style.setProperty("--detail-ry", `${xRatio * 6}deg`);
+            });
+
+            visual.addEventListener("pointerleave", () => {
+              visual.style.setProperty("--detail-x", "50%");
+              visual.style.setProperty("--detail-y", "50%");
+              visual.style.setProperty("--detail-rx", "0deg");
+              visual.style.setProperty("--detail-ry", "0deg");
+            });
+          });
+        }
+
         function setupCaseRail() {
           const rail = document.querySelector("[data-case-rail]");
           if (!rail) return;
@@ -3248,6 +3516,7 @@
           });
         }
 
+        setupProjectDetailEffects();
         setupCaseRail();
         setupPlayerSwipe();
 
