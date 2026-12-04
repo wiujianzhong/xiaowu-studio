@@ -4,14 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#111713">
-  <meta name="description" content="小伍工作室：把现场问题做成 AI 与 Web 工具。">
+  <meta name="description" content="伍建忠的个人作品集。看现场软件如何生成整改报告、绘制钢梯和制作标识，再看车间 3D 打印零件的试装与应用。">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://wiujianzhong.github.io">
-  <title>小伍工作室｜让信息替你工作</title>
+  <title>小伍工作室｜伍建忠的软件与 3D 打印作品</title>
   <script>
     (() => {
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       const ua = navigator.userAgent || "";
       const isAndroid = /Android/i.test(ua);
       const cores = Number(navigator.hardwareConcurrency) || 0;
@@ -23,14 +22,6 @@
       if (useLightEffects) {
         document.documentElement.classList.add("performance-lite");
       }
-      const cleanUrl = `${window.location.pathname}${window.location.search}`;
-      if (window.location.hash) history.replaceState(null, document.title, cleanUrl);
-      const scrollHome = () => window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      window.addEventListener("pageshow", () => {
-        scrollHome();
-        window.setTimeout(scrollHome, 80);
-        window.setTimeout(scrollHome, 260);
-      });
     })();
   </script>
   <style>
@@ -1123,6 +1114,16 @@
       opacity: 1;
       pointer-events: auto;
     }
+
+    [data-player-focus] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    #playerFallback a { color: var(--jade); text-decoration: underline; }
 
     .modal-backdrop {
       position: absolute;
@@ -2475,6 +2476,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="assets/showcase/2026-12/home.css">
 </head>
 <body>
       <canvas class="fluid-backdrop" id="fluidBackdrop" data-fluid-src="assets/fluid/fluid-backdrop.js?v=fluid-immersive-88-v8" aria-hidden="true"></canvas>
@@ -2496,27 +2498,176 @@
           </div>
         </div>
     <nav class="nav" aria-label="主页导航">
-      <a href="#cases">作品</a>
-      <a href="#work">方向</a>
+      <a href="#software">软件</a>
+      <a href="#printing">3D 打印</a>
+      <a href="#creative">影像</a>
+      <a href="#cases">作品库</a>
       <a href="#contact">联系</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="title">
-      <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/hero/xiaowu-homepage-bg-robot-v2-hd-poster.jpg" aria-hidden="true">
-        <source media="(max-width: 620px)" src="https://wiujianzhong.github.io/xiaowu-studio/assets/hero/xiaowu-homepage-bg-robot-v2.mp4" type="video/mp4">
-        <source src="https://wiujianzhong.github.io/xiaowu-studio/assets/hero/xiaowu-homepage-bg-robot-v2.mp4" type="video/mp4">
-      </video>
+    <section class="hero studio-hero" aria-labelledby="title">
       <div class="hero-inner">
-        <div class="copy">
-          <span class="eyebrow">小伍工作室 / 伍建忠</span>
-          <h1 id="title">现场工具集</h1>
-          <p class="lede">AI / 网页 / 互动</p>
-          <p class="lede-note">真实工作，做成作品。</p>
+        <div class="studio-intro">
+          <span class="studio-byline">小伍工作室 <span>/</span> 伍建忠</span>
+          <h1 id="title">写软件，<br><em>做零件。</em></h1>
+          <p>我把现场反复做的事写成软件，也把车间里难配的小零件画出来，打印、试装，再改。</p>
+          <div class="hero-jumps"><a href="#software">看软件作品</a><a href="#printing">看打印实物</a></div>
         </div>
+        <figure class="studio-feature">
+          <a class="film-cover" data-feature-play href="assets/showcase/2026-12/studio-film.mp4" data-title="小伍工作室 · 现场作品集" data-note="金蝶去重打印、整改 PPT、设备拆解与条筒扣盖装机。音乐《Discovery》，Scott Buckley，CC BY 4.0。" data-poster="assets/showcase/2026-12/workshop-cover.jpg">
+            <img src="assets/showcase/2026-12/workshop-cover.jpg" width="1400" height="788" alt="梳棉条筒扣盖三维模型，圆形网格边缘带定位卡扣" fetchpriority="high">
+            <span class="film-control"><i aria-hidden="true"></i>播放作品集 <small>01:13</small></span>
+          </a>
+          <figcaption><strong>梳棉条筒透气扣盖</strong><span>DY004 · R07 模型</span></figcaption>
+        </figure>
+        <nav class="film-chapters" aria-label="作品集视频章节">
+          <a data-feature-play href="assets/showcase/2026-12/studio-film.mp4#t=10" data-title="金蝶去重打印 · 作品集片段" data-note="从 00:10 开始观看，可继续播放作品集。" data-poster="assets/showcase/2026-12/workshop-cover.jpg"><span>00:10</span>金蝶去重打印</a>
+          <a data-feature-play href="assets/showcase/2026-12/studio-film.mp4#t=21" data-title="整改 PPT 标注 · 作品集片段" data-note="从 00:21 开始观看，可继续播放作品集。" data-poster="assets/showcase/2026-12/workshop-cover.jpg"><span>00:21</span>整改 PPT 标注</a>
+          <a data-feature-play href="assets/showcase/2026-12/studio-film.mp4#t=33" data-title="设备三维拆解 · 作品集片段" data-note="从 00:33 开始观看，可继续播放作品集。" data-poster="assets/showcase/2026-12/workshop-cover.jpg"><span>00:33</span>设备三维拆解</a>
+          <a data-feature-play href="assets/showcase/2026-12/studio-film.mp4#t=44" data-title="条筒扣盖装机 · 作品集片段" data-note="从 00:44 开始观看，可继续播放作品集。" data-poster="assets/showcase/2026-12/workshop-cover.jpg"><span>00:44</span>条筒扣盖装机</a>
+        </nav>
+      </div>
+    </section>
 
-        <div class="case-flow" id="cases" aria-label="重点项目作品流">
+<section class="section studio-section" id="software" aria-labelledby="software-title">
+  <div class="section-head">
+    <h2 id="software-title">近期软件</h2>
+    <p>从现场拍照、输入尺寸，到拿到能用的文件。点开演示，看每款工具怎么操作。</p>
+  </div>
+  <div class="software-grid">
+    <article class="software-item">
+      <a class="software-image" data-feature-play href="assets/showcase/2026-12/sign-demo.mp4" data-title="嘉新标识设计助手" data-note="用「样品室」门牌演示配色、改字和满盘排版。" data-poster="assets/showcase/2026-12/sign-screen.jpg" aria-label="播放嘉新标识设计助手操作实录">
+        <img src="assets/showcase/2026-12/sign-screen.jpg" alt="标识设计助手中，三块「样品室」门牌排在同一打印板上" width="1440" height="900" loading="lazy" decoding="async">
+        <span class="thumb-play" aria-hidden="true">播放实录</span>
+      </a>
+      <div class="software-copy">
+        <span class="work-medium">本地软件 · 3D 打印</span>
+        <h3>嘉新标识设计助手</h3>
+        <p>选门牌、按钮牌或号码牌，填好文字和件数就能预览配色与排盘，再生成对应机型的切片和 3MF 工程。</p>
+        <div class="work-actions">
+          <a data-feature-play href="assets/showcase/2026-12/sign-demo.mp4" data-title="嘉新标识设计助手" data-note="用「样品室」门牌演示配色、改字和满盘排版。" data-poster="assets/showcase/2026-12/sign-screen.jpg">看 16 秒操作实录</a>
+        </div>
+      </div>
+    </article>
+    <article class="software-item">
+      <a class="software-image" data-feature-play href="assets/showcase/2026-12/ppt-workflow.mp4" data-title="现场互查与整改 PPT" data-note="原创流程动画展示从现场拍照到整改前后对照的全过程。" data-poster="assets/showcase/2026-12/ppt-screen.jpg" data-link="https://jx.xiaowustudio.cn/" aria-label="播放整改 PPT 工作流程动画">
+        <img src="assets/showcase/2026-12/ppt-screen.jpg" alt="整改 PPT 网页中的示例照片和标注工具" width="960" height="540" loading="lazy" decoding="async">
+        <span class="thumb-play" aria-hidden="true">播放动画</span>
+      </a>
+      <div class="software-copy">
+        <span class="work-medium">网页工具 · R11.1</span>
+        <h3>现场互查与整改 PPT</h3>
+        <p>手机拍下问题、圈出位置，生成检查报告。再按工序拆分，各工序补回整改照片，最后汇总成前后对照的 PPT。</p>
+        <div class="work-actions">
+          <a data-feature-play href="assets/showcase/2026-12/ppt-workflow.mp4" data-title="现场互查与整改 PPT" data-note="原创流程动画展示从现场拍照到整改前后对照的全过程。" data-poster="assets/showcase/2026-12/ppt-screen.jpg" data-link="https://jx.xiaowustudio.cn/">看 70 秒流程动画</a>
+          <a href="https://jx.xiaowustudio.cn/" target="_blank" rel="noopener noreferrer">打开嘉新版</a>
+          <a href="https://th.xiaowustudio.cn/" target="_blank" rel="noopener noreferrer">打开天虹版</a>
+        </div>
+      </div>
+    </article>
+    <article class="software-item">
+      <a class="software-image" data-feature-play href="assets/showcase/2026-12/ladder-demo.mp4" data-title="钢梯出图台" data-note="输入现场尺寸，查看钢梯的三维模型和施工图。" data-poster="assets/showcase/2026-12/ladder-screen.jpg" data-link="https://wiujianzhong.github.io/kunpeng-yuechao/ladder-3d.html" aria-label="播放钢梯出图台操作实录">
+        <img src="assets/showcase/2026-12/ladder-screen.jpg" alt="钢梯出图台的尺寸设置与钢梯模型" width="1440" height="900" loading="lazy" decoding="async">
+        <span class="thumb-play" aria-hidden="true">播放实录</span>
+      </a>
+      <div class="software-copy">
+        <span class="work-medium">网页工具 · 工程出图</span>
+        <h3>钢梯出图台</h3>
+        <p>输入平台高度和梯脚到平台的水平距离，查看踏步排列、三维模型和三视图，再导出带下料尺寸和安装位置的图纸。</p>
+        <div class="work-actions">
+          <a data-feature-play href="assets/showcase/2026-12/ladder-demo.mp4" data-title="钢梯出图台" data-note="输入现场尺寸，查看钢梯的三维模型和施工图。" data-poster="assets/showcase/2026-12/ladder-screen.jpg" data-link="https://wiujianzhong.github.io/kunpeng-yuechao/ladder-3d.html">看操作实录</a>
+          <a href="https://wiujianzhong.github.io/kunpeng-yuechao/ladder-3d.html" target="_blank" rel="noopener noreferrer">打开出图台</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section studio-section" id="printing" aria-labelledby="printing-title">
+  <div class="section-head">
+    <h2 id="printing-title">车间 3D 打印</h2>
+    <p>每件都从一个安装位置开始。这里有用进车间的零件，也有刚按反馈改好、等着试装的版本。</p>
+  </div>
+  <div class="print-layout">
+    <article class="print-feature">
+      <figure>
+        <img src="assets/showcase/2026-12/print-can-cover-installed.webp" alt="梳棉条筒透气扣盖安装在现场条筒上" width="1000" height="600" loading="lazy" decoding="async">
+        <figcaption>梳棉条筒上的 R07 扣盖，现场安装实拍。</figcaption>
+      </figure>
+      <div class="print-copy">
+        <span class="work-medium">已在车间使用 · R07</span>
+        <h3>梳棉条筒透气扣盖</h3>
+        <p>一、二、三分厂共用这款扣盖。盖面的网格能挡住大部分回条，同时让空气通过。</p>
+        <div class="work-actions">
+          <a data-feature-play href="assets/showcase/2026-12/can-cover.mp4" data-title="梳棉条筒透气扣盖" data-note="旋转查看 R07 扣盖的网格和卡扣结构。" data-poster="assets/showcase/2026-12/workshop-cover.jpg">看扣盖模型环绕</a>
+          <a href="https://xiaowustudio.cn/jiaxin-3d-room.html" target="_blank" rel="noopener noreferrer">查看打印室规划</a>
+        </div>
+      </div>
+    </article>
+    <div class="print-pair">
+      <article>
+        <img src="assets/showcase/2026-12/print-vacuum-plugs.webp" alt="络筒负压堵头的大、中、小三种规格" width="1000" height="600" loading="lazy" decoding="async">
+        <div>
+          <span class="work-medium">三种规格均已试装通过</span>
+          <h3>络筒负压堵头</h3>
+          <p>按现场口径分成大、中、小三种，微调挡圈配合后分别试装，使用时按口径选取。</p>
+        </div>
+      </article>
+      <article>
+        <img src="assets/showcase/2026-12/print-stop-labels.webp" alt="正装和倒装两款双语急停按钮标牌" width="1000" height="600" loading="lazy" decoding="async">
+        <div>
+          <span class="work-medium trial">加大字版已切片 · 待试装</span>
+          <h3>双语急停按钮标牌</h3>
+          <p>按按钮位置做了正装和倒装两款。根据现场反馈放大中文和维吾尔文，下一步上机试装，核对两个方向的可读性。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+        <section class="section" id="creative" aria-labelledby="creative-title">
+          <div class="section-head">
+            <h2 id="creative-title">影像作品</h2>
+            <p>沿着镜头走进纺织培训基地，也听听一位退休同事的岗位故事。</p>
+          </div>
+          <div class="creative-grid">
+            <article class="creative-card" style="--creative-accent:#4de0a3">
+              <div class="creative-media">
+                <video playsinline controls preload="none" poster="assets/videos/creative/textile-training-3d-v42-poster.jpg" aria-label="纺织培训基地 3D 建模漫游片段">
+                  <source src="assets/videos/creative/textile-training-3d-v42-preview.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="creative-copy">
+                <span class="creative-meta">空间漫游 · V42</span>
+                <h3>纺织培训基地 3D 建模漫游</h3>
+                <p>从空间规划、设备建模到漫游镜头与讲解，均为独立设计与制作。</p>
+                <div class="creative-tags"><span>原创建模</span><span>空间漫游</span><span>视频讲解</span></div>
+                <a class="creative-link" href="assets/videos/creative/textile-training-3d-v42-full.mp4" target="_blank" rel="noreferrer">观看完整版</a>
+              </div>
+            </article>
+            <article class="creative-card" id="farewell" style="--creative-accent:#d9a441">
+              <div class="creative-media">
+                <video playsinline controls preload="none" poster="assets/videos/creative/farewell-story-poster.jpg" aria-label="经纬岁月退休送别片片段">
+                  <source src="assets/videos/creative/farewell-story-preview.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="creative-copy">
+                <span class="creative-meta">人物纪念 · 7 月 30 日版</span>
+                <h3>《经纬岁月》退休送别片</h3>
+                <p>为退休同事定制纪念影像，把岗位足迹、师徒传承和真实照片编成一条克制温暖的故事线。</p>
+                <div class="creative-tags"><span>人物叙事</span><span>照片编排</span><span>情绪节奏</span></div>
+                <a class="creative-link" href="assets/videos/creative/farewell-story-full.mp4" target="_blank" rel="noreferrer">观看完整版</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section studio-section archive-section" id="cases" aria-labelledby="archive-title">
+          <div class="section-head"><h2 id="archive-title">更多作品</h2><p>左右滑动浏览，点作品看演示。提供公开版的工具可以直接打开。</p></div>
+          <video class="archive-backdrop" muted loop playsinline preload="none" poster="assets/hero/xiaowu-homepage-bg-robot-v2-hd-poster.jpg" data-src="https://wiujianzhong.github.io/xiaowu-studio/assets/hero/xiaowu-homepage-bg-robot-v2.mp4" aria-hidden="true"></video>
+          <div class="case-flow" aria-label="重点项目作品流">
           <div class="case-rail" data-case-rail>
             <article class="case-card" tabindex="0" data-title="JWF0019A 设备超级知识库" data-note="设备一拆，原理就懂。" data-poster="assets/generated/portfolio/jwf0019a-spotlight-cover-web.jpg" data-video="https://wiujianzhong.github.io/xiaowu-studio/assets/videos/project-spotlights/jwf0019a-spotlight-promo.mp4" data-link="https://jwf19.xiaowustudio.cn/">
               <img src="assets/generated/portfolio/jwf0019a-spotlight-cover-web.jpg" alt="JWF0019A 设备超级知识库项目封面" decoding="async" loading="lazy">
@@ -2689,7 +2840,7 @@
                 </span>
                 <div class="case-actions">
                   <button class="case-action case-demo" type="button" data-open-demo>播放演示</button>
-                  <span class="case-action case-open is-disabled" aria-disabled="true">打开项目</span>
+                  <span class="case-action case-open is-disabled" aria-disabled="true">演示版</span>
                 </div>
               </div>
             </article>
@@ -2739,13 +2890,12 @@
             </article>
           </div>
         </div>
-          </div>
         </section>
 
         <section class="section project-details" id="project-details" aria-labelledby="project-details-title">
           <div class="section-head">
-            <h2 id="project-details-title">最近在做。</h2>
-            <p>不只放一张封面。把问题、能力、证据和当前状态讲清楚。</p>
+            <h2 id="project-details-title">设备与办公项目</h2>
+            <p>拆解设备、查找零件、整理投标资料，这三个项目分别展示了具体做法。</p>
           </div>
           <div class="project-detail-list">
             <article class="project-detail" style="--project-accent:#a3e635">
@@ -2823,47 +2973,10 @@
           </div>
         </section>
 
-        <section class="section" id="creative" aria-labelledby="creative-title">
-          <div class="section-head">
-            <h2 id="creative-title">影像创作。</h2>
-            <p>从设备建模到人物故事，把复杂内容做成能看懂、愿意看的影像。</p>
-          </div>
-          <div class="creative-grid">
-            <article class="creative-card" style="--creative-accent:#4de0a3">
-              <div class="creative-media">
-                <video autoplay muted loop playsinline webkit-playsinline controls preload="metadata" poster="https://wiujianzhong.github.io/xiaowu-studio/assets/videos/creative/textile-training-3d-v42-poster.jpg" aria-label="纺织培训基地 3D 建模漫游片段">
-                  <source src="https://wiujianzhong.github.io/xiaowu-studio/assets/videos/creative/textile-training-3d-v42-preview.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="creative-copy">
-                <span class="creative-meta">3D MODELING / EXPLAINER</span>
-                <h3>纺织培训基地 3D 建模漫游</h3>
-                <p>从空间规划、设备建模到漫游镜头与讲解，均为独立设计与制作。</p>
-                <div class="creative-tags"><span>原创建模</span><span>空间漫游</span><span>视频讲解</span></div>
-                <a class="creative-link" href="https://wiujianzhong.github.io/xiaowu-studio/assets/videos/creative/textile-training-3d-v42-full.mp4" target="_blank" rel="noreferrer">观看完整版 ↗</a>
-              </div>
-            </article>
-            <article class="creative-card" style="--creative-accent:#d9a441">
-              <div class="creative-media">
-                <video autoplay muted loop playsinline webkit-playsinline controls preload="metadata" poster="https://wiujianzhong.github.io/xiaowu-studio/assets/videos/creative/farewell-story-poster.jpg" aria-label="经纬岁月退休送别片片段">
-                  <source src="https://wiujianzhong.github.io/xiaowu-studio/assets/videos/creative/farewell-story-preview.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="creative-copy">
-                <span class="creative-meta">FAREWELL / STORY FILM</span>
-                <h3>《经纬岁月》退休送别片</h3>
-                <p>为退休同事定制纪念影像，把岗位足迹、师徒传承和真实照片编成一条克制温暖的故事线。</p>
-                <div class="creative-tags"><span>人物叙事</span><span>照片编排</span><span>情绪节奏</span></div>
-                <a class="creative-link" href="https://wiujianzhong.github.io/xiaowu-studio/assets/videos/creative/farewell-story-full.mp4" target="_blank" rel="noreferrer">观看完整版 ↗</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
         <section class="section" id="work" aria-labelledby="work-title">
           <div class="section-head">
-            <h2 id="work-title">工具矩阵。</h2>
-            <p>真实问题，直接落地。</p>
+            <h2 id="work-title">工作室方向</h2>
+            <p>日常工作覆盖的六类场景。</p>
           </div>
           <div class="capability-grid">
             <article class="capability-card">
@@ -2928,14 +3041,16 @@
         </section>
       </main>
 
-      <div class="player-modal" id="playerModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
-    <button class="modal-backdrop" type="button" data-close-player aria-label="关闭预览"></button>
+      <div class="player-modal" id="playerModal" inert aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+    <button class="modal-backdrop" type="button" tabindex="-1" data-close-player aria-label="关闭预览"></button>
+    <span tabindex="0" data-player-focus="first"></span>
     <div class="player-shell">
       <div class="player-head">
         <div>
-          <span class="player-status">PROJECT FEED / ONLINE</span>
+          <span class="player-status">小伍工作室 · 作品放映</span>
           <h3 id="playerTitle">项目预览</h3>
           <p id="playerNote">点击项目后播放对应片段。</p>
+          <p id="playerFallback" role="status" hidden>未能播放，<a target="_blank" rel="noopener noreferrer">直接打开视频</a>。</p>
         </div>
         <a class="modal-launch" id="playerLink" href="#" target="_blank" rel="noreferrer" hidden>打开项目</a>
         <button class="modal-close" type="button" data-close-player aria-label="关闭预览">
@@ -2946,6 +3061,7 @@
       </div>
       <div class="media-frame" id="mediaFrame"></div>
     </div>
+    <span tabindex="0" data-player-focus="last"></span>
   </div>
 
   <script>
@@ -3028,6 +3144,11 @@
         const playerTitle = document.getElementById("playerTitle");
         const playerNote = document.getElementById("playerNote");
         const playerLink = document.getElementById("playerLink");
+        const playerFallback = document.getElementById("playerFallback");
+        const videoFallbackLink = playerFallback.querySelector("a");
+        const playerClose = modal.querySelector(".modal-close");
+        let playerTrigger = null;
+        let inertBackground = [];
         let audioUnlocker = null;
         let playerCards = [];
         let activePlayerIndex = -1;
@@ -3046,6 +3167,10 @@
           }
         }
 
+        function showVideoFallback(videoElement) {
+          if (mediaFrame.contains(videoElement)) playerFallback.hidden = false;
+        }
+
         function startVideo(videoElement) {
           videoElement.volume = 1;
           videoElement.muted = false;
@@ -3057,23 +3182,30 @@
               videoElement.dataset.playStatus = "playing";
             }).catch((error) => {
               videoElement.dataset.playStatus = error && error.name ? error.name : "blocked";
+              if (!mediaFrame.contains(videoElement) || error?.name === "AbortError") return;
               videoElement.muted = true;
               videoElement.play().then(() => {
                 videoElement.dataset.playStatus = "fallback-muted";
-              }).catch(() => {});
+              }).catch(() => showVideoFallback(videoElement));
             });
           }
         }
 
-        function openPlayer(card) {
+        function openPlayer(card, trigger = card) {
           const title = card.dataset.title;
           const note = card.dataset.note;
       const cardIndex = playerCards.findIndex((item) => item.dataset.title === title);
-      if (cardIndex >= 0) activePlayerIndex = cardIndex;
+      activePlayerIndex = cardIndex;
+      if (modal.inert) {
+        playerTrigger = card.closest('[aria-hidden="true"]') && cardIndex >= 0 ? playerCards[cardIndex] : trigger;
+      }
       const poster = resolveMediaSource(card.dataset.poster);
-      const video = resolveMediaSource(card.dataset.video);
+      const video = resolveMediaSource(card.matches("a[data-feature-play]") ? card.href : card.dataset.video);
       const link = card.dataset.link;
 
+      playerFallback.hidden = true;
+      if (video) videoFallbackLink.href = video;
+      else videoFallbackLink.removeAttribute("href");
       playerTitle.textContent = title;
       playerNote.textContent = note;
       if (link) {
@@ -3086,8 +3218,12 @@
       mediaFrame.innerHTML = "";
       if (video) {
         const videoElement = document.createElement("video");
+        videoElement.addEventListener("error", () => showVideoFallback(videoElement));
+        videoElement.addEventListener("playing", () => {
+          if (mediaFrame.contains(videoElement)) playerFallback.hidden = true;
+        });
         videoElement.src = video;
-        videoElement.poster = poster;
+        if (poster) videoElement.poster = poster;
         videoElement.controls = true;
         videoElement.autoplay = true;
         videoElement.playsInline = true;
@@ -3101,8 +3237,15 @@
         image.alt = `${title}预览图`;
         mediaFrame.appendChild(image);
       }
-      modal.setAttribute("aria-hidden", "false");
-      document.body.classList.add("modal-open");
+      if (modal.inert) {
+        modal.inert = false;
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        playerClose.focus({ preventScroll: true });
+        inertBackground = Array.from(modal.parentElement.children)
+          .filter(element => element !== modal && !element.inert && !element.matches("script, style, link"));
+        inertBackground.forEach(element => { element.inert = true; });
+      }
       const videoElement = mediaFrame.querySelector("video");
       if (videoElement) startVideo(videoElement);
     }
@@ -3110,14 +3253,29 @@
     function closePlayer() {
       const video = mediaFrame.querySelector("video");
       if (video) video.pause();
+      inertBackground.forEach(element => { element.inert = false; });
+      inertBackground = [];
+      if (playerTrigger?.isConnected) playerTrigger.focus({ preventScroll: true });
+      playerTrigger = null;
+      modal.inert = true;
       modal.setAttribute("aria-hidden", "true");
       document.body.classList.remove("modal-open");
-      mediaFrame.innerHTML = "";
+      mediaFrame.replaceChildren();
     }
+
+    modal.querySelectorAll("[data-player-focus]").forEach(edge => {
+      edge.addEventListener("focus", () => {
+        const controls = Array.from(modal.querySelectorAll(".player-shell a[href], .player-shell button, video[controls]"))
+          .filter(element => element.getClientRects().length);
+        const target = edge.dataset.playerFocus === "first" ? controls[controls.length - 1] : controls[0];
+        target?.focus({ preventScroll: true });
+      });
+    });
 
     function openAdjacentPlayer(offset) {
       if (playerCards.length < 2 || modal.getAttribute("aria-hidden") !== "false") return;
-      const currentIndex = activePlayerIndex >= 0 ? activePlayerIndex : 0;
+      if (activePlayerIndex < 0) return;
+      const currentIndex = activePlayerIndex;
       const nextIndex = (currentIndex + offset + playerCards.length) % playerCards.length;
       openPlayer(playerCards[nextIndex]);
     }
@@ -3498,7 +3656,7 @@
             const card = event.target.closest(".case-card");
             if (!card || !rail.contains(card)) return;
             unlockAudio();
-            openPlayer(card);
+            openPlayer(card, event.target.closest("button, a") || card);
           });
           rail.addEventListener("keydown", (event) => {
             keyboardFocus = true;
@@ -3516,12 +3674,27 @@
           });
         }
 
+        const archiveBackdrop = document.querySelector(".archive-backdrop");
+        if (archiveBackdrop && "IntersectionObserver" in window && !document.documentElement.classList.contains("performance-lite")) {
+          const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+              if (!archiveBackdrop.hasAttribute("src")) archiveBackdrop.src = archiveBackdrop.dataset.src;
+              archiveBackdrop.play().catch(() => {});
+            } else {
+              archiveBackdrop.pause();
+            }
+          });
+          observer.observe(archiveBackdrop);
+        }
+
         setupProjectDetailEffects();
         setupCaseRail();
         setupPlayerSwipe();
 
         document.querySelectorAll("[data-feature-play]").forEach((button) => {
-          button.addEventListener("click", () => {
+          button.addEventListener("click", (event) => {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (button.matches("a[href]")) event.preventDefault();
             unlockAudio();
             openPlayer(button);
           });
@@ -3529,9 +3702,15 @@
 
         function setupNavTracking() {
           const links = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
-          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+          function targetForHash(hash) {
+            try {
+              return document.getElementById(decodeURIComponent(hash.slice(1)));
+            } catch {
+              return null;
+            }
+          }
           const targets = links
-            .map((link) => document.querySelector(link.getAttribute("href")))
+            .map((link) => targetForHash(link.hash))
             .filter(Boolean);
           if (links.length === 0 || targets.length === 0) return;
 
@@ -3541,21 +3720,12 @@
             });
           }
 
-          const initialTarget = window.location.hash ? document.querySelector(window.location.hash) : targets[0];
-          if (initialTarget) setActive(initialTarget.id);
-
-          links.forEach((link) => {
-            link.addEventListener("click", (event) => {
-              event.preventDefault();
-              const target = document.querySelector(link.getAttribute("href"));
-              if (!target) return;
-              setActive(target.id);
-              target.scrollIntoView({
-                behavior: reducedMotion.matches ? "auto" : "smooth",
-                block: "start"
-              });
-            });
-          });
+          function syncHash() {
+            const target = targetForHash(window.location.hash) || targets[0];
+            if (target) setActive(target.id);
+          }
+          syncHash();
+          window.addEventListener("hashchange", syncHash);
 
           if (!("IntersectionObserver" in window)) return;
           const observer = new IntersectionObserver((entries) => {
